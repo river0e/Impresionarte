@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impresionarte 3D</title>
+
+    <!-- Me traigo mis tipografías desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee+Outline&family=Oswald:wght@200..700&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+
+    <!-- Enlazo mis estilos y el componente para poder ver los modelos 3D -->
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+       MI PORTADA (VÍDEO HERO)
+       ========================================= -->
+    <header class="hero-section">
+        <div class="hero-fondo">
+            <!-- Pongo la foto de la Kobra 3 mientras carga el vídeo de fondo -->
+            <img src="assets/img/kobra3.webp" alt="Anycubic Kobra 3" class="hero-img">
+            <video src="assets/vid/kobra3-loop.webm" autoplay loop muted playsinline class="hero-video"></video>
+        </div>
+
+        <div class="hero-contenido-plano">
+            <h1>IMPRESIONARTE</h1>
+            <p>De idea digital a realidad</p>
+
+            <!-- Botoncito para hacer scroll suave hasta mis productos -->
+            <a href="#galeria" class="icono-galeria" aria-label="Ver galería">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================
+       MI GALERÍA (SE RELLENA SOLA CON JAVASCRIPT)
+       ========================================= -->
+    <main id="galeria" class="galeria-seccion">
+        <h2 class="titulo-seccion">Catálogo de Piezas</h2>
+
+        <!-- Dejo este grid vacío. El JS inyectará aquí mis tarjetas de Wallapop -->
+        <div class="galeria-grid" id="galeria-grid"></div>
+    </main>
+
+    <!-- Cargo mis scripts al final para que la página cargue rápido. 
+         ¡Importante! Primero mis datos (productos) y luego el motor (main) -->
+    <script src="./js/productos.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>

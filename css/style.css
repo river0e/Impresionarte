@@ -1,0 +1,461 @@
+/* =========================================
+   1. VARIABLES GLOBALES Y RESETEO
+   ========================================= */
+:root {
+    /* Guardo mis colores principales aquí para no tener que buscarlos por todo el código */
+    --color-fondo: #e2e2e1ea;
+    --color-acento: #ffbb00;
+    --color-oscuro: #222222;
+    --color-texto-claro: #666666;
+    --color-blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Scroll suave nativo para toda la página */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-fondo);
+}
+
+/* =========================================
+   2. SECCIÓN HERO (LA PANTALLA INICIAL)
+   ========================================= */
+.hero-section {
+    position: relative;
+    height: 100vh; /* 100% del alto de la pantalla */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: #000;
+}
+
+.hero-img,
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* FUNDAMENTAL: Esto evita que el vídeo o la foto se deformen en pantallas raras */
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-img {
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-img.ocultar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Filtro oscuro sobre el vídeo para que destaque el texto */
+.hero-fondo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); 
+    z-index: 3;
+}
+
+/* =========================================
+   3. TIPOGRAFÍA Y CONTENIDO DEL HERO
+   ========================================= */
+.hero-contenido-plano {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    /* Reducimos el padding lateral al mínimo para aprovechar toda la pantalla en móvil */
+    padding: 2rem 1rem;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+}
+
+/* Esquinas de plano técnico ajustadas para que no invadan el texto */
+.hero-contenido-plano::before,
+.hero-contenido-plano::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--color-acento);
+    opacity: 0.7;
+}
+
+.hero-contenido-plano::before {
+    top: 5px; left: 5px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.hero-contenido-plano::after {
+    bottom: 5px; right: 5px;
+    border-left: none;
+    border-top: none;
+}
+
+.hero-contenido-plano h1 {
+    font-family: "Permanent Marker", cursive;
+    font-weight: 400;
+    
+    /* BAJAMOS EL MÍNIMO: Garantiza que en móviles muy estrechos (como iPhone SE) encaje perfectamente */
+    font-size: clamp(2rem, 9vw, 5.5rem);
+    
+    color: var(--color-acento); 
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 0.5rem;
+    line-height: 1.15; 
+    
+    /* TRUCO ANTI-CORTE: Obliga a la palabra a adaptarse si es demasiado larga */
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.hero-contenido-plano p {
+    font-family: "Oswald", sans-serif;
+    font-weight: 400; 
+    
+    /* Tipografía fluida para el subtítulo */
+    font-size: clamp(0.9rem, 3.2vw, 1.6rem);
+    
+    color: var(--color-blanco); 
+    text-transform: uppercase;
+    /* Reducimos ligeramente el espacio entre letras en móvil para que no se estire de más */
+    letter-spacing: clamp(2px, 1vw, 6px); 
+    border-top: 1px solid var(--color-acento);
+    padding-top: 0.8rem;
+    margin-top: 0.5rem; 
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.icono-galeria {
+    display: inline-block;
+    margin-top: 2rem;
+    width: 40px;
+    height: 40px;
+    color: var(--color-blanco);
+    transition: all 0.3s ease;
+}
+
+.icono-galeria:hover {
+    color: var(--color-acento); 
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 10px rgba(255, 187, 0, 0.8));
+}
+
+/* =========================================
+   4. SECCIÓN DE LA GALERÍA (INVENTARIO)
+   ========================================= */
+.galeria-seccion {
+    /* Padding fluido: más espacio arriba/abajo en PC, un poco menos en móvil */
+    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 2rem);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 4rem); /* Margen fluido */
+    font-size: clamp(2rem, 5vw, 3rem); /* Tamaño fluido */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem; 
+}
+
+/* Barras mecánicas laterales */
+.titulo-seccion::before,
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: clamp(30px, 8vw, 60px); /* La barra se encoge en móviles */
+    height: 6px; 
+    background-color: var(--color-acento); 
+    border-radius: 3px; 
+}
+
+.galeria-grid {
+    display: grid;
+    /* CSS GRID MÁGICO: Crea columnas de mínimo 280px. Si no caben, las pasa abajo automáticamente */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* =========================================
+   5. TARJETAS DE PRODUCTO (Diseño Plano Técnico)
+   ========================================= */
+.tarjeta-producto {
+    background-color: var(--color-blanco);
+    /* Le quito el borde fuerte. Dejo uno muy sutil gris clarito */
+    border: 1px solid #eeeeee; 
+    border-radius: 0; /* Bordes rectos totalmente industriales */
+    position: relative; /* Fundamental para poder poner las esquinas encima */
+    display: flex; 
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* MIS ESQUINAS TÉCNICAS INVISIBLES (Iguales que las del Hero) */
+.tarjeta-producto::before,
+.tarjeta-producto::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid transparent; /* Por defecto son transparentes */
+    transition: border-color 0.3s ease;
+    z-index: 10;
+    pointer-events: none; /* Para que no molesten si hago click en la foto */
+}
+
+/* Arriba a la izquierda */
+.tarjeta-producto::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+}
+
+/* Abajo a la derecha */
+.tarjeta-producto::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+}
+
+/* LA MAGIA: Al hacer hover, las esquinas se pintan de amarillo */
+.tarjeta-producto:hover::before,
+.tarjeta-producto:hover::after {
+    border-color: var(--color-acento);
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); 
+}
+
+/* Contenedor multimedia */
+.media-container {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-fondo);
+    cursor: pointer;
+}
+
+.producto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* ESTILOS DEL INDICADOR "VER 3D" */
+.indicador-3d {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(34, 34, 34, 0.8);
+    color: var(--color-blanco);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-family: "Oswald", sans-serif;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+    transition: background-color 0.2s;
+    pointer-events: none; /* El click lo recibe el contenedor padre */
+}
+
+.indicador-3d svg {
+    width: 16px;
+    height: 16px;
+}
+
+.media-container:hover .indicador-3d {
+    background-color: var(--color-acento);
+    color: var(--color-oscuro);
+}
+
+/* Bloqueo que evita que cualquier elemento dentro de la foto interfiera con el clic */
+.indicador-3d, .indicador-3d * {
+    pointer-events: none; 
+}
+
+/* Forzamos a que el visor 3D ocupe todo el recuadro perfectamente cuando se cree */
+model-viewer {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-fondo);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5; /* Se pone por encima de todo en el contenedor */
+}
+
+/* ESTILOS DE LA MINI-GALERÍA */
+.mini-galeria {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem 0 1.5rem; /* Espaciado ajustado */
+}
+
+.miniatura {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.miniatura:hover {
+    border-color: #cccccc;
+}
+
+/* Cuando hago click en una miniatura, le pongo borde amarillo para saber que es la actual */
+.miniatura.activa {
+    border-color: var(--color-acento);
+}
+
+.producto-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    border-top: 2px solid #e0e0e0;
+    flex-grow: 1; /* Hace que el botón de comprar siempre quede abajo del todo */
+}
+
+.producto-info h3 {
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: var(--color-oscuro);
+    margin: 0;
+}
+
+.producto-info p {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--color-texto-claro);
+    text-transform: uppercase; 
+}
+
+.precio {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #111111; 
+    background-color: var(--color-acento); 
+    padding: 0.2rem 0.6rem;
+    align-self: flex-start; 
+    border-radius: 2px;
+    letter-spacing: 1px;
+}
+
+.btn-comprar {
+    font-family: "Oswald", sans-serif;
+    margin-top: auto; /* Empuja el botón hacia el fondo de la tarjeta */
+    padding: 0.8rem;
+    background-color: transparent;
+    color: var(--color-oscuro);
+    border: 2px solid var(--color-oscuro); 
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+    /* AJUSTES PARA QUE EL ENLACE SE VEA Y COMPORTE COMO BOTÓN */
+    text-decoration: none; /* Le quita la línea subrayada del enlace */
+    text-align: center;    /* Centra el texto dentro del botón */
+    display: block;        /* Ocupa todo el ancho disponible */
+}
+
+.btn-comprar:hover {
+    background-color: var(--color-oscuro);
+    color: var(--color-acento); 
+}
+
+/* =========================================
+   6. PANEL DE ADMINISTRACIÓN (BOTÓN FLOTANTE)
+   ========================================= */
+/* Preparo el botón para añadir ideas/notas rápidas al inventario */
+.btn-flotante-ideas {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-oscuro);
+    color: var(--color-acento);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 100; /* Siempre por encima de todo */
+    border: 2px solid var(--color-acento);
+    transition: transform 0.2s;
+}
+
+.btn-flotante-ideas:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   7. PEQUEÑOS AJUSTES PARA MÓVIL (MEDIA QUERIES)
+   ========================================= */
+/* Como hemos usado 'clamp' y CSS Grid, la web ya es casi 100% responsive por sí sola. 
+   Solo necesitamos pequeños ajustes de márgenes para pantallas muy pequeñas (móviles). */
+@media (max-width: 480px) {
+    .hero-contenido-plano {
+        padding: 1.5rem;
+    }
+    
+    .producto-info {
+        padding: 1rem;
+    }
+    
+    /* El botón flotante de ideas se hace un poco más pequeño en móvil */
+    .btn-flotante-ideas {
+        bottom: 1rem;
+        right: 1rem;
+        width: 50px;
+        height: 50px;
+    }
+}
